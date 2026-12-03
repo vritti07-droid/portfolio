@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vritti Gaur · Marketing Portfolio</title>
+<meta name="description" content="Vritti Gaur, digital marketer and brand strategist. I turn ideas into pictures, and pictures into campaigns that perform. Social growth, brand strategy and performance across India and Spain.">
+<meta name="theme-color" content="#F5EFC6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Pinyon+Script&family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Shared illustration: a cut-paper portrait collage in six layers (Atelier palette, flat blocks, no gradients) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="ls-leaf" d="M0 0 C 26 -38 26 -88 0 -124 C -26 -88 -26 -38 0 0 Z" pathLength="1"/>
+    <path id="ls-star" d="M0 -18 C 2 -5 5 -2 18 0 C 5 2 2 5 0 18 C -2 5 -5 2 -18 0 C -5 -2 -2 -5 0 -18 Z" pathLength="1"/>
+    <!-- 01 backdrop: sky, window arch, blinds, crescent moon -->
+    <g id="ls-l1">
+      <rect class="shape c-accent" x="0" y="0" width="600" height="450" pathLength="1"/>
+      <path class="shape c-paper" d="M300 452 V180 A130 130 0 0 1 560 180 V452 Z" pathLength="1"/>
+      <rect class="shape c-paper" x="34" y="52" width="150" height="7" pathLength="1"/>
+      <rect class="shape c-paper" x="34" y="70" width="118" height="7" pathLength="1"/>
+      <rect class="shape c-paper" x="34" y="88" width="86" height="7" pathLength="1"/>
+      <path class="shape c-paper" d="M150 122 A40 40 0 1 0 150 202 A31 31 0 1 1 150 122 Z" pathLength="1"/>
+    </g>
+    <!-- 02 the idea: sun halo and orbit ring -->
+    <g id="ls-l2">
+      <circle class="shape c-primary" cx="440" cy="176" r="104" pathLength="1"/>
+      <path class="shape c-ink" fill-rule="evenodd" d="M310 176 a130 130 0 1 0 260 0 a130 130 0 1 0 -260 0 Z M313 176 a127 127 0 1 1 254 0 a127 127 0 1 1 -254 0 Z" pathLength="1"/>
+    </g>
+    <g id="ls-planet"><circle class="shape c-ink" cx="318" cy="222" r="8" pathLength="1"/></g>
+    <!-- 03 the face: hair and profile -->
+    <g id="ls-l3">
+      <g transform="translate(128 98) scale(0.78)">
+        <path class="shape c-surface" d="M300 112 C 330 56 420 30 500 58 C 575 86 600 170 585 250 C 572 320 590 390 612 452 L 515 452 C 505 400 515 350 528 300 C 545 230 520 140 440 112 C 390 96 340 100 300 112 Z" pathLength="1"/>
+        <path class="shape c-ink" d="M350 452 L345 405 C 340 392 322 388 312 382 C 300 376 292 366 296 352 C 298 344 290 340 288 332 C 286 326 292 322 290 318 C 286 314 282 310 286 304 C 288 298 282 294 284 288 C 286 282 292 278 290 274 C 276 272 262 268 260 262 C 262 252 280 232 292 214 C 296 206 288 196 288 186 C 286 150 296 120 320 96 C 350 66 400 52 440 58 C 500 66 548 118 552 190 C 556 250 530 300 516 340 C 508 370 520 410 540 452 Z" pathLength="1"/>
+      </g>
+    </g>
+    <!-- 04 growth: leaves -->
+    <g id="ls-l4">
+      <use href="#ls-leaf" class="shape c-surface" transform="translate(150 456) rotate(-84) scale(1.05)" pathLength="1"/>
+      <use href="#ls-leaf" class="shape c-paper" transform="translate(160 456) rotate(-60) scale(1.3)"/>
+      <use href="#ls-leaf" class="shape c-primary" transform="translate(170 456) rotate(-30) scale(1.55)"/>
+      <use href="#ls-leaf" class="shape c-surface" transform="translate(178 456) rotate(6) scale(1.9)"/>
+      <use href="#ls-leaf" class="shape c-primary" transform="translate(192 456) rotate(38) scale(1.35)"/>
+      <use href="#ls-leaf" class="shape c-paper" transform="translate(206 456) rotate(64) scale(0.95)"/>
+    </g>
+    <!-- 05 structure: bars, stairs, half disc -->
+    <g id="ls-l5">
+      <rect class="shape c-paper" x="40" y="294" width="16" height="36" pathLength="1"/>
+      <rect class="shape c-paper" x="64" y="270" width="16" height="60" pathLength="1"/>
+      <rect class="shape c-paper" x="88" y="238" width="16" height="92" pathLength="1"/>
+      <rect class="shape c-ink" x="30" y="330" width="86" height="3" pathLength="1"/>
+      <path class="shape c-accent" d="M370 452 V426 H420 V400 H470 V374 H520 V348 H600 V452 Z" pathLength="1"/>
+      <path class="shape c-ink" d="M250 452 A50 50 0 0 1 350 452 Z" pathLength="1"/>
+    </g>
+    <!-- 06 detail: sparkles, dots, eye, earring -->
+    <g id="ls-l6">
+      <use href="#ls-star" class="shape c-paper" transform="translate(236 82) scale(1.4)"/>
+      <use href="#ls-star" class="shape c-ink" transform="translate(272 132) scale(0.7)"/>
+      <use href="#ls-star" class="shape c-ink" transform="translate(574 34) scale(0.9)"/>
+      <use href="#ls-star" class="shape c-paper" transform="translate(60 404) scale(0.8)"/>
+      <circle class="shape c-ink" cx="534" cy="372" r="3" pathLength="1"/><circle class="shape c-ink" cx="554" cy="372" r="3" pathLength="1"/><circle class="shape c-ink" cx="574" cy="372" r="3" pathLength="1"/>
+      <circle class="shape c-ink" cx="534" cy="392" r="3" pathLength="1"/><circle class="shape c-ink" cx="554" cy="392" r="3" pathLength="1"/><circle class="shape c-ink" cx="574" cy="392" r="3" pathLength="1"/>
+      <circle class="shape c-ink" cx="534" cy="412" r="3" pathLength="1"/><circle class="shape c-ink" cx="554" cy="412" r="3" pathLength="1"/><circle class="shape c-ink" cx="574" cy="412" r="3" pathLength="1"/>
+      <g transform="translate(128 98) scale(0.78)">
+        <path class="shape c-paper" d="M290 204 C 300 217 316 217 326 204 C 316 211 300 211 290 204 Z" pathLength="1"/>
+        <circle class="shape c-paper" cx="478" cy="298" r="6" pathLength="1"/>
+        <circle class="shape c-accent" cx="478" cy="322" r="11" pathLength="1"/>
+      </g>
+    </g>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <a class="topbar__brand label" href="#top">Vritti Gaur</a>
+  <nav class="topbar__nav" aria-label="Primary">
+    <a class="label" href="#profile">Profile</a>
+    <a class="label" href="#method">Method</a>
+    <a class="label" href="#practice">Practice</a>
+    <a class="label" href="#studies">Studies</a>
+    <a class="label" href="#toolkit">Toolkit</a>
+  </nav>
+  <a class="btn btn--sm" href="#contact">Let's talk</a>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero__grid">
+    <div class="hero__plate" data-hero-plate>
+      <div class="frame frame--hero">
+        <div class="scene" aria-hidden="true">
+          <svg class="plane" data-depth="0" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice"><use href="#ls-l1"/></svg>
+          <svg class="plane" data-depth="1" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice"><use href="#ls-l2"/><g class="orbit"><use href="#ls-planet"/></g></svg>
+          <svg class="plane" data-depth="2" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice"><use href="#ls-l3"/></svg>
+          <svg class="plane" data-depth="3" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice"><g class="sway"><use href="#ls-l4"/></g></svg>
+          <svg class="plane" data-depth="4" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice"><use href="#ls-l5"/></svg>
+          <svg class="plane" data-depth="5" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice"><g class="float"><use href="#ls-l6"/></g></svg>
+        </div>
+      </div>
+      <span class="tab tab--cerulean" aria-hidden="true"></span>
+    </div>
+
+    <div class="hero__panel">
+      <p class="label hero__eyebrow">Digital marketing · Brand strategy</p>
+      <h1 id="hero-title" class="hero__title" data-split>Vritti Gaur</h1>
+      <p class="script hero__script" aria-hidden="true">visual strategist</p>
+      <p class="hero__lead">A designer's eye and an analyst's habits. I turn ideas into pictures, and pictures into campaigns that perform.</p>
+      <a class="btn btn--invert" href="#studies">See the work</a>
+    </div>
+  </div>
+
+  <div class="hero__foot">
+    <p class="hero__index"><em>Panchkula, Madrid</em> <span class="label">Open to relocation</span></p>
+    <p class="hero__now"><span class="label">Now</span> Social Media Marketing at Kaeso Wellness</p>
+  </div>
+</section>
+
+<div class="ticker" aria-label="Capabilities" data-ticker>
+  <ul class="ticker__track" data-ticker-track>
+    <li>Brand strategy</li><li>Social growth</li><li>Community building</li><li>Performance marketing</li><li>Messaging architecture</li><li>Google Ads</li><li>GA4</li><li>Meta</li><li>SEO</li><li>Email</li><li>A/B testing</li><li>Content design</li><li>Market analysis</li>
+  </ul>
+</div>
+
+
+<!-- 01 PROFILE -->
+<section class="section section--ink band-right" id="profile" data-chapter="01" data-title="Profile" aria-labelledby="profile-title">
+  <div class="section__body">
+    <div class="spread-head">
+      <div>
+        <p class="numeral" aria-hidden="true">01</p>
+        <hr class="numeral-rule">
+        <p class="label">Profile</p>
+      </div>
+      <p class="spread-head__intro" data-reveal>Digital marketer and brand strategist. Trained at Geneva Business School in Madrid, proven on real accounts across India and Spain.</p>
+    </div>
+
+    <div class="profile">
+      <figure class="profile__portrait" data-reveal="lift">
+        <div class="frame frame--card frame--on-dark">
+          <div class="portrait-paper"><img src="assets/portrait.jpg" width="282" height="364" alt="Portrait of Vritti Gaur in a brown blazer, smiling"></div>
+        </div>
+        <figcaption class="caption">Panchkula, India · Madrid, Spain</figcaption>
+      </figure>
+
+      <div class="profile__copy">
+        <p class="script profile__hello" aria-hidden="true" data-reveal>Hello,</p>
+         <h2 id="profile-title" class="profile__title" data-split>I'm Vritti.</h2>
+        <p class="lead" data-reveal>I build marketing you can see and measure: communities that grow, content people stop scrolling for, and numbers that tell me what to do next.</p>
+        <p data-reveal>I started in finance, so every campaign I run is an investment with a return to prove. Creative brief in one hand, spreadsheet in the other.</p>
+
+        <ul class="dials" aria-label="Results at a glance">
+          <li class="dial" data-reveal>
+            <div class="dial__ring"><div class="dial__disc"><span class="dial__value" data-count="40" data-prefix="+" data-suffix="%">+40%</span><span class="dial__label">Engagement</span></div></div>
+            <p class="dial__note">in 2 months<br><span>Kaeso Wellness</span></p>
+          </li>
+          <li class="dial" data-reveal>
+            <div class="dial__ring"><div class="dial__disc"><span class="dial__value" data-count="20" data-prefix="+" data-suffix="%">+20%</span><span class="dial__label">Engagement rate</span></div></div>
+            <p class="dial__note">branded visuals<br><span>Magn Intelligence</span></p>
+          </li>
+          <li class="dial" data-reveal>
+            <div class="dial__ring"><div class="dial__disc"><span class="dial__value" data-count="18" data-prefix="+" data-suffix="%">+18%</span><span class="dial__label">Campaign ROI</span></div></div>
+            <p class="dial__note">data-led optimisation<br><span>Magn Intelligence</span></p>
+          </li>
+          <li class="dial" data-reveal>
+            <div class="dial__ring"><div class="dial__disc"><span class="dial__value" data-count="3">3</span><span class="dial__label">Languages</span></div></div>
+            <p class="dial__note">English C2 · Hindi<br><span>Spanish B1</span></p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="band" aria-hidden="true"><span class="band__word">Profile</span></div>
+</section>
+
+<!-- 02 METHOD : signature move -->
+<section class="section section--paper band-left" id="method" data-chapter="02" data-title="Method" aria-labelledby="method-title">
+  <div class="band" aria-hidden="true"><span class="band__word">Method</span></div>
+  <div class="section__body section__body--flush">
+    <div class="spread-head spread-head--padded">
+      <div>
+        <p class="numeral" aria-hidden="true">02</p>
+        <hr class="numeral-rule">
+        <p class="label">Method</p>
+      </div>
+      <div>
+        <h2 id="method-title" class="method__title" data-split>From a sketch to a strategy</h2>
+        <p class="spread-head__intro" data-reveal>How I work, in one picture. Keep scrolling.</p>
+      </div>
+    </div>
+
+    <div class="method" data-method>
+      <div class="method__sticky">
+        <div class="method__copy">
+          <ol class="method__captions">
+            <li class="cap" data-cap="0">
+              <p class="label">The brief</p>
+              <h3>Every campaign starts as a sketch.</h3>
+              <p>An outline of what people should feel. No budget yet, no channels. Just the idea.</p>
+            </li>
+            <li class="cap" data-cap="1">
+              <p class="label">The concept</p>
+              <h3>Then I make it visible.</h3>
+              <p>Colour, mood and story, so the whole room sees the same idea before a cent is spent.</p>
+            </li>
+            <li class="cap" data-cap="2">
+              <p class="label">The strategy</p>
+              <h3>Then I take it <span class="script method__script">apart</span></h3>
+              <p>Six layers, six disciplines, one plan I can own end to end.</p>
+              <ol class="method__list">
+                <li><span>01</span>Audience insight</li><li><span>02</span>The big idea</li><li><span>03</span>Positioning &amp; voice</li>
+                <li><span>04</span>Content &amp; community</li><li><span>05</span>Channels &amp; reach</li><li><span>06</span>Measure &amp; optimise</li>
+              </ol>
+              <a class="textlink" href="#studies">See it in the work <svg class="arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h26M20 1l6 6-6 6"/></svg></a>
+            </li>
+          </ol>
+        </div>
+
+        <div class="method__stage" data-stage>
+          <div class="stack" aria-hidden="true">
+            <div class="sheet" data-layer="0"><svg viewBox="0 0 600 450"><use href="#ls-l1"/></svg><span class="sheet__tag">01</span><span class="sheet__anchor"></span></div>
+            <div class="sheet" data-layer="1"><svg viewBox="0 0 600 450"><use href="#ls-l2"/><use href="#ls-planet"/></svg><span class="sheet__tag">02</span><span class="sheet__anchor"></span></div>
+            <div class="sheet" data-layer="2"><svg viewBox="0 0 600 450"><use href="#ls-l3"/></svg><span class="sheet__tag">03</span><span class="sheet__anchor"></span></div>
+            <div class="sheet" data-layer="3"><svg viewBox="0 0 600 450"><use href="#ls-l4"/></svg><span class="sheet__tag">04</span><span class="sheet__anchor"></span></div>
+            <div class="sheet" data-layer="4"><svg viewBox="0 0 600 450"><use href="#ls-l5"/></svg><span class="sheet__tag">05</span><span class="sheet__anchor"></span></div>
+            <div class="sheet" data-layer="5"><svg viewBox="0 0 600 450"><use href="#ls-l6"/></svg><span class="sheet__tag">06</span><span class="sheet__anchor"></span></div>
+          </div>
+          <ul class="callouts" aria-label="Six layers of a strategy">
+            <li class="callout" data-i="0"><button type="button" data-layer-btn="0"><span class="callout__n">01</span><span class="callout__t">Audience insight</span><span class="callout__s">Personas, research, market analysis</span></button><i class="callout__line" aria-hidden="true"></i></li>
+            <li class="callout" data-i="1"><button type="button" data-layer-btn="1"><span class="callout__n">02</span><span class="callout__t">The big idea</span><span class="callout__s">Concepts people remember</span></button><i class="callout__line" aria-hidden="true"></i></li>
+            <li class="callout" data-i="2"><button type="button" data-layer-btn="2"><span class="callout__n">03</span><span class="callout__t">Positioning &amp; voice</span><span class="callout__s">Messaging architecture, tone</span></button><i class="callout__line" aria-hidden="true"></i></li>
+            <li class="callout" data-i="3"><button type="button" data-layer-btn="3"><span class="callout__n">04</span><span class="callout__t">Content &amp; community</span><span class="callout__s">Social, branded design, Nas.io</span></button><i class="callout__line" aria-hidden="true"></i></li>
+            <li class="callout" data-i="4"><button type="button" data-layer-btn="4"><span class="callout__n">05</span><span class="callout__t">Channels &amp; reach</span><span class="callout__s">Google Ads, Meta, SEO, email</span></button><i class="callout__line" aria-hidden="true"></i></li>
+            <li class="callout" data-i="5"><button type="button" data-layer-btn="5"><span class="callout__n">06</span><span class="callout__t">Measure &amp; optimise</span><span class="callout__s">GA4, A/B tests, ROI</span></button><i class="callout__line" aria-hidden="true"></i></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 PRACTICE -->
+<section class="section section--soil band-right" id="practice" data-chapter="03" data-title="Practice" aria-labelledby="practice-title">
+  <div class="section__body">
+    <div class="spread-head">
+      <div>
+        <p class="numeral" aria-hidden="true">03</p>
+        <hr class="numeral-rule">
+        <p class="label">Practice</p>
+      </div>
+      <div>
+        <h2 id="practice-title" data-split>Where the results come from</h2>
+        <p class="spread-head__intro" data-reveal>Three roles, two countries, one habit: ship it, measure it, make it better.</p>
+      </div>
+    </div>
+
+    <div class="practice">
+      <div class="card datacard" data-reveal="lift">
+        <div class="tabs" role="tablist" aria-label="Roles">
+          <button role="tab" id="tab-kaeso" aria-controls="panel-kaeso" aria-selected="true">Kaeso Wellness</button>
+          <button role="tab" id="tab-magn" aria-controls="panel-magn" aria-selected="false" tabindex="-1">Magn Intelligence</button>
+          <button role="tab" id="tab-mgsg" aria-controls="panel-mgsg" aria-selected="false" tabindex="-1">MGSG Associates</button>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-kaeso" aria-labelledby="tab-kaeso" tabindex="0">
+          <div class="row row--head">
+            <div><p class="row__title">Assistant Manager, Social Media Marketing</p><p class="row__meta">Madrid, Spain (remote) · Aug 2025 to present</p></div>
+            <span class="badge">Current</span>
+          </div>
+          <div class="row"><p>Implemented Kaeso Wellness on Nas.io, building a centralised digital community platform.</p></div>
+          <div class="row"><p>Developed and ran wellness-focused social media campaigns.</p><span class="row__value">+40%</span></div>
+          <div class="bars" aria-label="Engagement index, before 100, after 140">
+            <p class="bars__cap">Engagement index, two months (before = 100)</p>
+            <div class="bar"><span class="bar__k">Before</span><span class="bar__track"><span class="bar__fill" style="--w:.714"></span></span><span class="bar__v">100</span></div>
+            <div class="bar bar--after"><span class="bar__k">After</span><span class="bar__track"><span class="bar__fill" style="--w:1"></span></span><span class="bar__v">140</span></div>
+          </div>
+          <div class="row row--links">
+            <a class="textlink" href="https://www.instagram.com/kaeso_wellness/" target="_blank" rel="noopener">Instagram @kaeso_wellness <svg class="arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h26M20 1l6 6-6 6"/></svg></a>
+            <a class="textlink" href="https://www.linkedin.com/company/kaeso-wellness/" target="_blank" rel="noopener">Kaeso on LinkedIn <svg class="arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h26M20 1l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-magn" aria-labelledby="tab-magn" tabindex="0" hidden>
+          <div class="row row--head">
+            <div><p class="row__title">Marketing Executive</p><p class="row__meta">Panchkula, India · Dec 2024 to Jul 2025</p></div>
+          </div>
+          <ol class="loop">
+            <li><span class="loop__n">01</span><strong>Create</strong><span>Branded visual content</span><em>+20% engagement</em></li>
+            <li><span class="loop__n">02</span><strong>Publish</strong><span>Instagram, Facebook, LinkedIn</span></li>
+            <li><span class="loop__n">03</span><strong>Measure</strong><span>Campaign performance analysis</span></li>
+            <li><span class="loop__n">04</span><strong>Optimise</strong><span>Data-driven decisions</span><em>+18% ROI</em></li>
+          </ol>
+          <div class="row"><p>Designed branded visual content, contributing to a rise in engagement rates.</p><span class="row__value">+20%</span></div>
+          <div class="row"><p>Improved campaign ROI through data-driven optimisation.</p><span class="row__value">+18%</span></div>
+          <div class="row row--links">
+            <a class="textlink" href="https://www.linkedin.com/company/magn-intel/" target="_blank" rel="noopener">Magn Intel on LinkedIn <svg class="arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h26M20 1l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-mgsg" aria-labelledby="tab-mgsg" tabindex="0" hidden>
+          <div class="row row--head">
+            <div><p class="row__title">Finance Intern</p><p class="row__meta">Chandigarh, India · Jun to Aug 2022</p></div>
+          </div>
+          <div class="row"><p><strong>Analysed</strong> financial transactions and client expense data to support ROI and budgeting decisions.</p></div>
+          <div class="row"><p><strong>Assessed</strong> cost structures and profitability for client accounts with senior consultants.</p></div>
+          <div class="row"><p><strong>Built</strong> metrics for costs, returns and margins to judge business and marketing investment.</p><span class="row__value">ROI</span></div>
+        </div>
+      </div>
+
+      <aside class="education" aria-labelledby="edu-title">
+        <p class="label" id="edu-title">Education</p>
+        <div class="edu" data-reveal>
+          <p class="edu__years">2025 to 2026</p>
+          <h3>Master's in International Management (Digital Marketing)</h3>
+          <p>Geneva Business School, Madrid</p>
+          <p class="edu__grade"><span>5.23</span> / 6 GPA</p>
+        </div>
+        <div class="edu" data-reveal>
+          <p class="edu__years">2021 to 2024</p>
+          <h3>Bachelor of Business Management</h3>
+          <p>D.A.V. College, Chandigarh</p>
+          <p class="edu__grade"><span>7.1</span> / 10 CGPA</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <div class="band band--cerulean" aria-hidden="true"><span class="band__word">Practice</span></div>
+</section>
+
+<!-- 04 STUDIES -->
+<section class="section section--paper band-left" id="studies" data-chapter="04" data-title="Studies" aria-labelledby="studies-title">
+  <div class="band" aria-hidden="true"><span class="band__word">Studies</span></div>
+  <div class="section__body">
+    <div class="spread-head">
+      <div>
+        <p class="numeral" aria-hidden="true">04</p>
+        <hr class="numeral-rule">
+        <p class="label">Brand studies</p>
+      </div>
+      <div>
+        <h2 id="studies-title" data-split>Seven brands, taken apart</h2>
+        <p class="spread-head__intro" data-reveal>Seven brands taken apart and rebuilt as strategy at Geneva Business School: positioning, messaging, testing, crisis and market analysis. Open any study to flip through the slides I built.</p>
+      </div>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter studies">
+      <button type="button" class="chip" aria-pressed="true" data-filter="all">All</button>
+      <button type="button" class="chip" aria-pressed="false" data-filter="positioning">Positioning</button>
+      <button type="button" class="chip" aria-pressed="false" data-filter="messaging">Messaging</button>
+      <button type="button" class="chip" aria-pressed="false" data-filter="testing">Testing</button>
+      <button type="button" class="chip" aria-pressed="false" data-filter="market">Market analysis</button>
+      <button type="button" class="chip" aria-pressed="false" data-filter="crisis">Crisis</button>
+    </div>
+    <p class="sr-only" aria-live="polite" data-filter-status></p>
+
+    <ul class="studies" data-studies>
+      <li class="study study--w7" data-tags="positioning" data-reveal="lift">
+        <article class="card ecard">
+          <div class="ecard__plate"><img src="assets/studies/harry-0.jpg" width="1280" height="720" alt="Title slide: Harry Styles, B2B and B2C strategy" loading="lazy"><span class="ecard__no">N° 01</span></div>
+          <p class="label ecard__kicker">B2B &amp; B2C strategy</p>
+          <h3 class="ecard__title">Harry Styles</h3>
+          <p class="ecard__body">One brand, two audiences: fans who buy emotion, and businesses that buy return. I built the persona, key message and channel mix for the fan side.</p>
+          <button type="button" class="textlink" data-open="harry">Open the study <span class="sr-only">Harry Styles</span><svg class="arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h26M20 1l6 6-6 6"/></svg></button>
+        </article>
+      </li>
+      <li class="study study--w5" data-tags="messaging" data-reveal="lift">
+        <article class="card ecard">
+          <div class="ecard__plate"><img src="assets/studies/spotify-0.jpg" width="1280" height="720" alt="Title slide: Spotify messaging architecture" loading="lazy"><span class="ecard__no">N° 02</span></div>
+          <p class="label ecard__kicker">Messaging architecture</p>
+          <h3 class="ecard__title">Spotify</h3>
+          <p class="ecard__body">A hook, three pillars and four listener personas: one message, four reasons to press play.</p>
+          <button type="button" class="textlink" data-open="spotify">Open the study <span class="sr-only">Spotify</span><svg class="arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h26M20 1l6 6-6 6"/></svg></button>
+        </article>
+      </li>
+      <li class="study study--w4" data-tags="positioning messaging" data-reveal="lift">
+        <article class="card ecard">
+          <div class="ecard__plate"><img src="assets/studies/zomato-0.jpg" width="1280" height="720" alt="Title slide: Zomato, from menu aggregator to food-tech titan" loading="lazy"><span class="ecard__no">N° 03</span></div>
+          <p class="label ecard__kicker">Brand growth &amp; voice</p>
+          <h3 class="ecard__title">Zomato</h3>
+          <p class="ecard__body">How a listing site became an ecosystem, and why a flirty push notification is strategy.</p>
+          <button type="button" class="textlink" data-open="zomato">Open the study <span class="sr-only">Zomato</span><svg class="arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h26M20 1l6 6-6 6"/></svg></button>
+        </article>
+      </li>
+      <li class="study study--w4" data-tags="testing" data-reveal="lift">
+        <article class="card ecard">
+          <div class="ecard__plate"><img src="assets/studies/airbnb-0.jpg" width="1280" height="720" alt="Title slide: Airbnb A/B testing" loading="lazy"><span class="ecard__no">N° 04</span></div>
+          <p class="label ecard__kicker">A/B test design</p>
+          <h3 class="ecard__title">Airbnb</h3>
+          <p class="ecard__body">A nudge for hesitant bookers: urgency plus an incentive, tested against a clean control.</p>
+          <button type="button" class="textlink" data-open="airbnb">Open the study <span class="sr-only">Airbnb</span><svg class="arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h26M20 1l6 6-6 6"/></svg></button>
+        </article>
+      </li>
+      <li class="study study--w4" data-tags="market" data-reveal="lift">
+        <article class="card ecard">
+          <div class="ecard__plate"><img src="assets/studies/adobe-0.jpg" width="1280" height="720" alt="Title slide: Adobe generative AI analysis" loading="lazy"><span class="ecard__no">N° 05</span></div>
+          <p class="label ecard__kicker">Generative AI analysis</p>
+          <h3 class="ecard__title">Adobe</h3>
+          <p class="ecard__body">Where AI creates value for a creative giant, and where it creates risk.</p>
+          <button type="button" class="textlink" data-open="adobe">Open the study <span class="sr-only">Adobe</span><svg class="arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h26M20 1l6 6-6 6"/></svg></button>
+        </article>
+      </li>
+      <li class="study study--w6" data-tags="market" data-reveal="lift">
+        <article class="card ecard">
+          <div class="ecard__plate"><img src="assets/studies/upi-0.jpg" width="1280" height="720" alt="Title slide: Banking and fintech, India UPI" loading="lazy"><span class="ecard__no">N° 06</span></div>
+          <p class="label ecard__kicker">Fintech · India</p>
+          <h3 class="ecard__title">UPI</h3>
+          <p class="ecard__body">What happens when payments open up: who won, who lost, and what other countries should copy.</p>
+          <button type="button" class="textlink" data-open="upi">Open the study <span class="sr-only">UPI</span><svg class="arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h26M20 1l6 6-6 6"/></svg></button>
+        </article>
+      </li>
+      <li class="study study--w6" data-tags="crisis" data-reveal="lift">
+        <article class="card ecard">
+          <div class="ecard__plate"><img src="assets/studies/jovani-0.jpg" width="1280" height="720" alt="Slide: Jovani Hotel infectious fungus outbreak, crisis phases" loading="lazy"><span class="ecard__no">N° 07</span></div>
+          <p class="label ecard__kicker">Crisis management plan</p>
+          <h3 class="ecard__title">Jovani Hotel</h3>
+          <p class="ecard__body">An outbreak two weeks before a 5-star Madrid opening. A plan for before, during and after.</p>
+          <button type="button" class="textlink" data-open="jovani">Open the study <span class="sr-only">Jovani Hotel</span><svg class="arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h26M20 1l6 6-6 6"/></svg></button>
+        </article>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- INTERLUDE: ARCADE -->
+<section class="section section--soil band-right arcade-section" id="arcade" data-chapter="—" data-title="Interlude" aria-labelledby="arcade-title">
+  <div class="section__body section__body--flush">
+    <div class="arcade" data-arcade>
+      <div class="arcade__sticky">
+        <div class="arcade__head">
+          <div>
+            <p class="label">Interlude · Arcade 01</p>
+            <h2 id="arcade-title" class="arcade__title" data-split>Growth is a race</h2>
+            <p class="script arcade__script" aria-hidden="true">play it</p>
+          </div>
+          <div class="arcade__intro">
+            <p>A pocket-sized arcade game about chasing reach, and you are already playing it: your scroll is the throttle. Autopilot dodges traffic, or move your cursor over the road to steer. Stop scrolling and the police catch up.</p>
+            <ul class="legend" aria-label="How the game maps to marketing">
+              <li><b>Overtakes</b><span>Views</span></li>
+              <li><b>Streaks</b><span>Going viral</span></li>
+              <li><b>Crashes</b><span>Unfollows</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="arcade__stage">
+          <div class="cabinet" data-cabinet>
+            <span class="cabinet__ticket" aria-hidden="true">Overdrive · Arcade 01</span>
+            <span class="tab tab--cerulean cabinet__tab" aria-hidden="true"></span>
+            <div class="cabinet__screen">
+              <iframe data-arcade-src="arcade/overdrive.html" title="Overdrive, a retro motorcycle racing game by Vritti Gaur" allow="fullscreen" tabindex="-1"></iframe>
+              <div class="cabinet__poster" data-arcade-poster>
+                <p class="label">Insert coin</p>
+                <p class="cabinet__poster-title">Overdrive.</p>
+              </div>
+              
+            </div>
+          </div>
+          <div class="arcade__meter" aria-hidden="true"><span class="arcade__meter-k">Start</span><span class="arcade__meter-track"><i data-arcade-meter></i></span><span class="arcade__meter-k">Finish</span></div>
+          <p class="arcade__keys"><span class="key">Scroll</span> throttle <span class="dot" aria-hidden="true"></span> <span class="k-desk"><span class="key">Cursor</span> steer</span><span class="k-touch">autopilot steers</span> <span class="dot" aria-hidden="true"></span> stop and the police catch up</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="band" aria-hidden="true"><span class="band__word">Arcade</span></div>
+</section>
+
+<!-- 05 TOOLKIT -->
+<section class="section section--ink band-left" id="toolkit" data-chapter="05" data-title="Toolkit" aria-labelledby="toolkit-title">
+  <div class="band" aria-hidden="true"><span class="band__word">Toolkit</span></div>
+  <div class="section__body">
+    <div class="spread-head">
+      <div>
+        <p class="numeral" aria-hidden="true">05</p>
+        <hr class="numeral-rule">
+        <p class="label">Toolkit</p>
+      </div>
+      <div>
+        <h2 id="toolkit-title" data-split>What I bring</h2>
+        <p class="spread-head__intro" data-reveal>Strategy needs craft, the right tools and a few languages to pitch it in.</p>
+      </div>
+    </div>
+
+    <div class="toolkit">
+      <div class="tk tk--skills" data-reveal>
+        <p class="label tk__label">Core skills</p>
+        <ol class="skills">
+          <li><span>01</span>Strategic marketing</li>
+          <li><span>02</span>Market analysis</li>
+          <li><span>03</span>KPI &amp; performance tracking</li>
+          <li><span>04</span>Stakeholder communication</li>
+          <li><span>05</span>Project coordination</li>
+        </ol>
+      </div>
+
+      <div class="tk tk--tools" data-reveal>
+        <p class="label tk__label">Tools &amp; analytics</p>
+        <ul class="tags">
+          <li>Google Ads</li><li>GA4</li><li>Meta Blueprint</li><li>SEO</li><li>Email marketing</li><li>AI-powered marketing</li><li>Dataiku</li><li>R</li><li>MS Office</li><li>Nas.io</li>
+        </ul>
+      </div>
+
+      <div class="tk tk--lang" data-reveal>
+        <p class="label tk__label">Languages <span class="tk__aside">CEFR scale</span></p>
+        <div class="cefr" role="list">
+          <div class="cefr__row" role="listitem" style="--lvl:6">
+            <span class="cefr__name">English</span>
+            <span class="cefr__track" aria-hidden="true"><span class="cefr__fill"></span></span>
+            <span class="cefr__lvl">C2</span>
+          </div>
+          <div class="cefr__row" role="listitem" style="--lvl:7">
+            <span class="cefr__name">Hindi</span>
+            <span class="cefr__track" aria-hidden="true"><span class="cefr__fill"></span></span>
+            <span class="cefr__lvl">Native</span>
+          </div>
+          <div class="cefr__row" role="listitem" style="--lvl:3">
+            <span class="cefr__name">Spanish</span>
+            <span class="cefr__track" aria-hidden="true"><span class="cefr__fill"></span></span>
+            <span class="cefr__lvl">B1</span>
+          </div>
+          <div class="cefr__scale" aria-hidden="true"><span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span><span>C2</span><span>Nat.</span></div>
+        </div>
+      </div>
+
+      <div class="tk tk--lead" data-reveal>
+        <p class="label tk__label">Leadership · Business Management Society</p>
+        <table class="ledger">
+          <caption class="sr-only">Leadership roles</caption>
+          <tbody>
+            <tr><th scope="row">Vice President</th><td>2023–24</td></tr>
+            <tr><th scope="row">Finance Core Member</th><td>2023–24</td></tr>
+            <tr><th scope="row">Marketing Manager</th><td>2022–23</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSE -->
+<section class="cta" id="contact" data-chapter="06" data-title="Let's talk" aria-labelledby="contact-title">
+  <span class="tab tab--cerulean tab--top" aria-hidden="true"></span>
+  <div class="cta__inner">
+    <p class="label cta__eyebrow">Let's talk</p>
+     <h2 id="contact-title" class="cta__title" data-split>Let's build the next one</h2>
+    <p class="script cta__script" aria-hidden="true">together</p>
+    <p class="cta__body">Hiring for social, brand or performance marketing? Bring the brief. I'll bring the picture, the plan and the numbers.</p>
+    <div class="cta__actions">
+      <a class="btn btn--bar btn--bar-invert" href="mailto:vritti07@gmail.com">Email Vritti <svg class="arrow arrow--lg" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h26M20 1l6 6-6 6"/></svg></a>
+      <a class="btn btn--ghost-light" href="https://www.linkedin.com/in/vritti-gaur/" target="_blank" rel="noopener">LinkedIn</a>
+      <button type="button" class="textlink textlink--light" data-copy="vritti07@gmail.com">Copy email address</button>
+    </div>
+    <p class="cta__status" role="status" data-copy-status></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__cols">
+    <div>
+      <p class="label">Contact</p>
+      <p><a href="mailto:vritti07@gmail.com">vritti07@gmail.com</a></p>
+      <p><a href="https://www.linkedin.com/in/vritti-gaur/" target="_blank" rel="noopener">linkedin.com/in/vritti-gaur</a></p>
+    </div>
+    <div>
+      <p class="label">Chapters</p>
+      <p><a href="#profile">Profile</a> · <a href="#method">Method</a> · <a href="#practice">Practice</a> · <a href="#studies">Studies</a> · <a href="#toolkit">Toolkit</a></p>
+    </div>
+    <div>
+      <p class="label">Thank you</p>
+      <p class="thanks" lang="hi-Latn">Dhanyavaad <span lang="es">· Gracias</span> <span lang="fr">· Merci</span> <span lang="en">· Thank you</span></p>
+    </div>
+  </div>
+  <p class="footer__mark" aria-hidden="true" data-split>Vritti Gaur</p>
+  <p class="footer__legal">Portfolio 2026. Study slides shown as built for coursework at Geneva Business School; brand names belong to their owners.</p>
+</footer>
+
+<!-- Folio: persistent chapter index -->
+<nav class="folio" aria-label="Chapter index" data-folio>
+  <button type="button" class="folio__btn" aria-expanded="false" aria-controls="folio-menu">
+    <span class="folio__num" data-folio-num>00</span>
+    <span class="folio__title" data-folio-title>Cover</span>
+  </button>
+  <ol class="folio__menu" id="folio-menu" hidden>
+    <li><a href="#top"><span>00</span>Cover</a></li>
+    <li><a href="#profile"><span>01</span>Profile</a></li>
+    <li><a href="#method"><span>02</span>Method</a></li>
+    <li><a href="#practice"><span>03</span>Practice</a></li>
+    <li><a href="#studies"><span>04</span>Studies</a></li>
+    <li><a href="#arcade"><span>—</span>Arcade</a></li>
+    <li><a href="#toolkit"><span>05</span>Toolkit</a></li>
+    <li><a href="#contact"><span>06</span>Let's talk</a></li>
+  </ol>
+</nav>
+
+<!-- Study viewer -->
+<dialog class="viewer" aria-labelledby="viewer-title" data-viewer>
+  <div class="viewer__head">
+    <div>
+      <p class="label viewer__kicker" data-v-kicker></p>
+      <h2 class="viewer__title" id="viewer-title" data-v-title></h2>
+    </div>
+    <button type="button" class="iconbtn" data-v-close aria-label="Close study">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+  </div>
+  <div class="viewer__grid">
+    <div class="viewer__media">
+      <div class="frame frame--card viewer__frame">
+        <img data-v-img src="" alt="" width="1280" height="720">
+      </div>
+      <div class="viewer__controls">
+        <button type="button" class="iconbtn iconbtn--ink" data-v-prev aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <p class="viewer__count" aria-live="polite"><em data-v-n>01</em> <span>of</span> <em data-v-total>01</em></p>
+        <button type="button" class="iconbtn iconbtn--ink" data-v-next aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <ol class="thumbs" data-v-thumbs aria-label="Slides"></ol>
+    </div>
+    <div class="viewer__text" data-v-text></div>
+  </div>
+</dialog>
+
+<script src="main.js" defer></script>
+</body>
+</html>
