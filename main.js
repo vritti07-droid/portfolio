@@ -179,21 +179,44 @@
   /* ---------- Pause hero ambient motion offscreen ---------- */
   if (hero) new IntersectionObserver(([e]) => hero.classList.toggle('is-paused', !e.isIntersecting)).observe(hero);
 
-  /* ---------- Arcade interlude: rises off the table, then your scroll drives the race ---------- */
+  /* ---------- Arcade interlude: rises off the table, then plays with WASD / arrows ---------- */
   const arcade = $('[data-arcade]');
   const cabinet = $('[data-cabinet]');
   const gameFrame = cabinet && $('iframe', cabinet);
-  const meter = $('[data-arcade-meter]');
-  let gameReady = false, lastRace = -1;
+  let gameReady = false, gameMode = 'menu', cabinetSeen = false;
   const tell = msg => { try { gameFrame.contentWindow && gameFrame.contentWindow.postMessage(msg, '*'); } catch {} };
   const loadGame = () => {
     if (gameFrame.src) return;
-    gameFrame.addEventListener('load', () => { cabinet.classList.add('is-loaded'); gameReady = true; lastRace = -1; schedule(); }, { once: true });
+    gameFrame.addEventListener('load', () => { cabinet.classList.add('is-loaded'); gameReady = true; }, { once: true });
     gameFrame.src = gameFrame.dataset.arcadeSrc;
   };
+  const GAME_KEYS = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down',
+    Space: 'nitro', ShiftLeft: 'nitro', ShiftRight: 'nitro', Enter: 'start', Escape: 'pause' };
   if (arcade) {
     new IntersectionObserver(([e]) => { if (e.isIntersecting) loadGame(); }, { rootMargin: '100% 0px' }).observe(arcade);
-    new IntersectionObserver(([e]) => { if (!e.isIntersecting) tell('vg:pause'); else { lastRace = -1; schedule(); } }).observe(cabinet);
+    new IntersectionObserver(([e]) => {
+      cabinetSeen = e.intersectionRatio >= 0.55;
+      if (!e.isIntersecting) tell('vg:pause');
+    }, { threshold: [0, 0.55, 1] }).observe(cabinet);
+    window.addEventListener('message', e => {
+      if (e.source !== gameFrame.contentWindow) return;
+      const d = e.data || {};
+      if (d.type === 'vg:mode') { gameMode = d.mode; cabinet.classList.toggle('is-racing', d.mode === 'race'); }
+      if (d.type === 'vg:scroll') { gameFrame.blur(); window.focus(); window.scrollBy({ top: d.dir * window.innerHeight * 0.4, behavior: reduced ? 'auto' : 'smooth' }); }
+    });
+    // While the game is on screen, W / Up / Enter start a race straight from the page (no click needed).
+    // During a race every game key goes to the game, so arrows and Space stop scrolling the page.
+    window.addEventListener('keydown', e => {
+      if (!gameReady || !cabinetSeen || !cabinet.classList.contains('is-live')) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const k = GAME_KEYS[e.code]; if (!k) return;
+      const racing = gameMode === 'race';
+      if (!racing && !(k === 'up' || k === 'start')) return;
+      e.preventDefault();
+      if (!racing) gameFrame.focus();
+      tell({ type: 'vg:key', key: k, down: true });
+    });
+    window.addEventListener('keyup', e => { const k = GAME_KEYS[e.code]; if (k && gameReady) tell({ type: 'vg:key', key: k, down: false }); });
   }
   function updateArcade() {
     if (!arcade) return;
@@ -206,15 +229,6 @@
     if (live !== cabinet.classList.contains('is-live')) {
       cabinet.classList.toggle('is-live', live);
       gameFrame.tabIndex = live ? 0 : -1;
-    }
-    if (reduced) return; // reduced motion: classic click-to-play, no scroll scrubbing
-    const travel = arcade.offsetHeight - vh;
-    const start = flat ? vh * 0.05 : vh * 0.6, end = travel - vh * 0.9;
-    const race = clamp((-r.top - start) / (end - start));
-    meter.style.setProperty('--race', race.toFixed(4));
-    if (gameReady && Math.abs(race - lastRace) > 0.0005) {
-      lastRace = race;
-      tell({ type: 'vg:drive', p: race });
     }
   }
 
