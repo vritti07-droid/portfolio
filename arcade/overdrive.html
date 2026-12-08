@@ -47,6 +47,9 @@ canvas{position:absolute;width:100%;height:100%;display:block;image-rendering:pi
 @media(max-width:650px){.hud{padding:8px;flex-wrap:wrap;gap:6px}.brand{padding:5px 8px;min-width:0;flex:1}.brand strong{font-size:20px}.brand .eyebrow{font-size:8px}.race{padding:5px 8px;min-width:104px;order:1}.race b{font-size:20px}.stats{width:100%;order:2;gap:4px}.metric{flex:1;min-width:0;padding:4px 6px}.metric b{font-size:19px}.metric span{font-size:8px}.metric small{display:none}.bottom{padding:8px}.speed{min-width:88px;padding:6px 8px}.speed b{font-size:26px}.controls{padding:4px;gap:3px}.controls button{padding:0 8px;min-height:40px;font-size:9px}.toast{top:34%;font-size:10px}.panel{padding:20px 16px;border-width:6px;box-shadow:7px 7px 0 #000}.panel h1{font-size:56px}}
 @media(max-height:440px){.panel{padding:12px 20px}.panel h1{font-size:46px;margin:6px 0}.panel p{margin:6px auto}.panel .primary{margin:8px 0;min-height:44px}.keys{margin:4px 0}.touch{bottom:62px}.touch button{min-width:48px;min-height:48px}.hud{padding:7px}.brand strong{font-size:20px}.metric b{font-size:20px}.race b{font-size:20px}.bottom{padding:7px}.speed b{font-size:24px}}
 @media(max-width:650px){.bottom{display:none}.touch{bottom:14px}}
+.embedded .brand,.embedded .metric small{display:none}.embedded .hud{justify-content:flex-start}.embedded .stats{margin-right:auto}
+.embedded .metric{padding:6px 10px;min-width:74px}.embedded .metric b{font-size:22px}.embedded .race{padding:7px 11px}.embedded .race b{font-size:22px}
+.embedded .speed{padding:7px 12px;min-width:112px}.embedded .speed b{font-size:32px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head>
 <body><main class="game hide-ui" id="game" aria-label="Overdrive, a pixel motorcycle racing game">
@@ -253,6 +256,20 @@ function board(x, y, s, i) {
   rect(x - w / 2, top, w, s, '#FFFFFF');
   if (s > 0.6) txt(label, x, top + h * 0.7, INK, Math.min(4.8 * s, w / (label.length * 0.62)), 'center');
 }
+// red-and-white marker posts just off the kerb: they strobe past and sell the speed
+function posts() {
+  const step = 8, start = Math.floor((state.z + 160) / step) * step;
+  for (let z = start; z > state.z + NEAR * 0.8; z -= step) {
+    const pr = projection(z - state.z), s = pr.p * PS, i = Math.round(z / step);
+    if (pr.y > H + 10) continue;
+    for (const side of [-1, 1]) {
+      const x = pr.center + side * pr.half * 1.2, ph = 7 * s, pw = Math.max(1, 1.6 * s);
+      rect(x - pw / 2, pr.y - ph, pw, ph, '#F4EFE7');
+      rect(x - pw / 2, pr.y - ph, pw, Math.max(1, 2 * s), i % 2 ? '#C4453F' : '#F4EFE7');
+      rect(x - pw / 2, pr.y - ph, pw, Math.max(1, 0.6 * s), INK);
+    }
+  }
+}
 function props(Z) {
   const step = 16, start = Math.floor((state.z + FAR) / step) * step, leafPal = { L: Z.leaf[0], l: Z.leaf[1], T: Z.trunk };
   for (let z = start; z > state.z + NEAR * 0.8; z -= step) {
@@ -310,7 +327,7 @@ function draw() {
   const Z = ZONES[state.zone];
   ctx.save();
   if (state.hit > 0.65 && !reduced) ctx.translate(Math.round(rand(-3, 3)), Math.round(rand(-2, 2)));
-  sky(Z); mountains(Z); road(Z); props(Z); objects();
+  sky(Z); mountains(Z); road(Z); posts(); props(Z); objects();
   if (mode === 'race' && (state.boosting || state.speed > 150) && !reduced) {
     for (const l of state.lines) rect(l.x, l.y, 1, l.len, '#FFFFFF');
   }
@@ -526,7 +543,7 @@ function frame(t) {
   if (mode !== postedMode) { postedMode = mode; try { parent.postMessage({ type: 'vg:mode', mode }, '*'); } catch {} }
   requestAnimationFrame(frame);
 }
-if (window.parent !== window) document.querySelector('.hint').hidden = true; // the portfolio page shows the keys under the screen
+if (window.parent !== window) { document.querySelector('.hint').hidden = true; game.classList.add('embedded'); } // the portfolio page shows the keys; keep the HUD light
 menu(); requestAnimationFrame(frame);
 })();
 </script></body></html>

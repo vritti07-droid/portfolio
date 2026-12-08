@@ -179,15 +179,18 @@
   /* ---------- Pause hero ambient motion offscreen ---------- */
   if (hero) new IntersectionObserver(([e]) => hero.classList.toggle('is-paused', !e.isIntersecting)).observe(hero);
 
-  /* ---------- Arcade interlude: rises off the table, then plays with WASD / arrows ---------- */
+  /* ---------- Arcade interlude: a framed window that opens to full screen as you scroll ---------- */
   const arcade = $('[data-arcade]');
-  const cabinet = $('[data-cabinet]');
-  const gameFrame = cabinet && $('iframe', cabinet);
-  let gameReady = false, gameMode = 'menu', cabinetSeen = false;
+  const screenEl = $('[data-arcade-screen]');
+  const frameEl = $('[data-arcade-frame]');
+  const headEl = $('[data-arcade-head]');
+  const keysEl = $('[data-arcade-keys]');
+  const gameFrame = screenEl && $('iframe', screenEl);
+  let gameReady = false, gameMode = 'menu', stageSeen = false, gameLive = false;
   const tell = msg => { try { gameFrame.contentWindow && gameFrame.contentWindow.postMessage(msg, '*'); } catch {} };
   const loadGame = () => {
     if (gameFrame.src) return;
-    gameFrame.addEventListener('load', () => { cabinet.classList.add('is-loaded'); gameReady = true; }, { once: true });
+    gameFrame.addEventListener('load', () => { arcade.classList.add('is-loaded'); gameReady = true; }, { once: true });
     gameFrame.src = gameFrame.dataset.arcadeSrc;
   };
   const GAME_KEYS = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down',
@@ -195,19 +198,19 @@
   if (arcade) {
     new IntersectionObserver(([e]) => { if (e.isIntersecting) loadGame(); }, { rootMargin: '100% 0px' }).observe(arcade);
     new IntersectionObserver(([e]) => {
-      cabinetSeen = e.intersectionRatio >= 0.55;
+      stageSeen = e.intersectionRatio >= 0.6;
       if (!e.isIntersecting) tell('vg:pause');
-    }, { threshold: [0, 0.55, 1] }).observe(cabinet);
+    }, { threshold: [0, 0.6, 1] }).observe(screenEl);
     window.addEventListener('message', e => {
       if (e.source !== gameFrame.contentWindow) return;
       const d = e.data || {};
-      if (d.type === 'vg:mode') { gameMode = d.mode; cabinet.classList.toggle('is-racing', d.mode === 'race'); }
-      if (d.type === 'vg:scroll') { gameFrame.blur(); window.focus(); window.scrollBy({ top: d.dir * window.innerHeight * 0.4, behavior: reduced ? 'auto' : 'smooth' }); }
+      if (d.type === 'vg:mode') gameMode = d.mode;
+      if (d.type === 'vg:scroll') { gameFrame.blur(); window.focus(); window.scrollBy({ top: d.dir * window.innerHeight * 0.5, behavior: reduced ? 'auto' : 'smooth' }); }
     });
-    // While the game is on screen, W / Up / Enter start a race straight from the page (no click needed).
-    // During a race every game key goes to the game, so arrows and Space stop scrolling the page.
+    // Full screen and in view: W / Up / Enter start a race from the page, no click needed.
+    // During a race every game key goes to the game, so arrows and Space don't scroll the page.
     window.addEventListener('keydown', e => {
-      if (!gameReady || !cabinetSeen || !cabinet.classList.contains('is-live')) return;
+      if (!gameReady || !stageSeen || !gameLive) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const k = GAME_KEYS[e.code]; if (!k) return;
       const racing = gameMode === 'race';
@@ -220,16 +223,25 @@
   }
   function updateArcade() {
     if (!arcade) return;
-    const vh = window.innerHeight, r = arcade.getBoundingClientRect();
-    const flat = reduced || window.innerWidth < 1024;
-    const a = flat ? 1 : ease(clamp((vh * 0.6 - r.top) / (vh * 1.2)));
-    cabinet.style.setProperty('--a', a.toFixed(4));
-    arcade.style.setProperty('--a', a.toFixed(4));
-    const live = a > 0.97;
-    if (live !== cabinet.classList.contains('is-live')) {
-      cabinet.classList.toggle('is-live', live);
-      gameFrame.tabIndex = live ? 0 : -1;
-    }
+    const vw = document.documentElement.clientWidth, vh = window.innerHeight, r = arcade.getBoundingClientRect();
+    const t = -r.top / vh;
+    const e = reduced ? (t > 0.35 ? 1 : 0) : ease(clamp(t / 0.8));
+    // the framed window before it opens
+    const narrow = vw < 768;
+    let w = narrow ? vw * 0.88 : Math.min(vw * 0.62, (vh - 300) * 16 / 9);
+    let h = narrow ? Math.min(w * 1.15, vh - 330) : w * 9 / 16;
+    if (narrow) w = Math.min(w, h / 1.0 * 0.95 + w * 0.05);
+    const x0 = (vw - w) / 2, y0 = narrow ? vh - h - 70 : vh - h - Math.max(96, vh * 0.12);
+    // interpolate to the full viewport
+    const x = x0 * (1 - e), y = y0 * (1 - e), ww = w + (vw - w) * e, hh = h + (vh - h) * e;
+    const clip = `inset(${y.toFixed(1)}px ${(vw - x - ww).toFixed(1)}px ${(vh - y - hh).toFixed(1)}px ${x.toFixed(1)}px)`;
+    screenEl.style.setProperty('--clip', clip);
+    frameEl.style.cssText = `left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${ww.toFixed(1)}px;height:${hh.toFixed(1)}px;--f:${(1 - e).toFixed(3)}`;
+    headEl.style.opacity = Math.max(0, 1 - e * 1.8).toFixed(3);
+    headEl.style.transform = `translateY(${(-e * 50).toFixed(1)}px)`;
+    keysEl.style.opacity = Math.max(0, 1 - e * 2.2).toFixed(3);
+    gameLive = e > 0.98;
+    gameFrame.tabIndex = gameLive ? 0 : -1;
   }
 
   /* ---------- Folio (chapter index) ---------- */
@@ -261,7 +273,7 @@
     folio.classList.toggle('is-hidden', heroBottom > window.innerHeight * 0.3 && !found);
     if (arcade) {
       const ar = arcade.getBoundingClientRect();
-      folio.classList.toggle('is-arcade', ar.top <= 0 && ar.bottom >= window.innerHeight);
+      folio.classList.toggle('is-arcade', ar.top < window.innerHeight * 0.5 && ar.bottom > window.innerHeight * 0.5);
     }
     const id = found ? found.dataset.chapter : '00';
     if (id !== currentChapter) {

@@ -429,51 +429,30 @@
   </div>
 </section>
 
-<!-- INTERLUDE: ARCADE -->
-<section class="section section--soil band-right arcade-section" id="arcade" data-chapter="—" data-title="Interlude" aria-labelledby="arcade-title">
-  <div class="section__body section__body--flush">
-    <div class="arcade" data-arcade>
-      <div class="arcade__sticky">
-        <div class="arcade__head">
-          <div>
-            <p class="label">Interlude · Arcade 01</p>
-            <h2 id="arcade-title" class="arcade__title" data-split>Growth is a race</h2>
-            <p class="script arcade__script" aria-hidden="true">play it</p>
-          </div>
-          <div class="arcade__intro">
-            <p>A 25-second pixel racer about chasing reach. Overtake for views, grab likes and followers, chain streaks to go viral, and keep the police behind you. Press <b>W</b> or <b>↑</b> to ride.</p>
-            <ul class="legend" aria-label="How the game maps to marketing">
-              <li><b>Overtakes</b><span>Views</span></li>
-              <li><b>Streaks</b><span>Going viral</span></li>
-              <li><b>Crashes</b><span>Unfollows</span></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="arcade__stage">
-          <div class="cabinet" data-cabinet>
-            <span class="cabinet__ticket" aria-hidden="true">Overdrive · Arcade 01</span>
-            <span class="tab tab--cerulean cabinet__tab" aria-hidden="true"></span>
-            <div class="cabinet__screen">
-              <iframe data-arcade-src="arcade/overdrive.html" title="Overdrive, a retro motorcycle racing game by Vritti Gaur" allow="fullscreen" tabindex="-1"></iframe>
-              <div class="cabinet__poster" data-arcade-poster>
-                <p class="label">Insert coin</p>
-                <p class="cabinet__poster-title">Overdrive.</p>
-              </div>
-              
-            </div>
-          </div>
-          <p class="arcade__keys"><span class="k-desk"><span class="key">W</span><span class="key">↑</span> throttle <span class="dot" aria-hidden="true"></span> <span class="key">A</span><span class="key">D</span> <span class="key">←</span><span class="key">→</span> steer <span class="dot" aria-hidden="true"></span> <span class="key">S</span><span class="key">↓</span> brake <span class="dot" aria-hidden="true"></span> <span class="key">Space</span> nitro</span><span class="k-touch">Hold GO to ride · NOS for nitro · arrows to steer</span></p>
-        </div>
+<!-- INTERLUDE: ARCADE (full-bleed; opens to full screen as you scroll) -->
+<section class="arcade-section" id="arcade" data-chapter="—" data-title="Interlude" aria-labelledby="arcade-title">
+  <div class="arcade" data-arcade>
+    <div class="arcade__sticky">
+      <div class="arcade__screen" data-arcade-screen>
+        <iframe data-arcade-src="arcade/overdrive.html" title="Overdrive, a pixel motorcycle racing game by Vritti Gaur" allow="fullscreen" tabindex="-1"></iframe>
+        <div class="arcade__poster"><p class="label">Insert coin</p><p class="arcade__poster-title">Overdrive.</p></div>
       </div>
+      <div class="arcade__frame" data-arcade-frame aria-hidden="true"><span class="arcade__ticket">Overdrive · Arcade 01</span></div>
+      <div class="arcade__head" data-arcade-head>
+        <div>
+          <p class="label">Interlude · Arcade 01</p>
+          <h2 id="arcade-title" class="arcade__title" data-split>Growth is a race</h2>
+          <p class="script arcade__script" aria-hidden="true">play it</p>
+        </div>
+        <p class="arcade__intro">A 25-second pixel racer about chasing reach. Keep scrolling and it opens full screen, then press <b>W</b> or <b>↑</b> to ride.</p>
+      </div>
+      <p class="arcade__keys" data-arcade-keys><span class="k-desk"><span class="key">W</span><span class="key">↑</span> throttle <span class="dot" aria-hidden="true"></span> <span class="key">A</span><span class="key">D</span> <span class="key">←</span><span class="key">→</span> steer <span class="dot" aria-hidden="true"></span> <span class="key">S</span><span class="key">↓</span> brake <span class="dot" aria-hidden="true"></span> <span class="key">Space</span> nitro</span><span class="k-touch">Hold GO to ride · NOS for nitro · arrows to steer</span></p>
     </div>
   </div>
-  <div class="band" aria-hidden="true"><span class="band__word">Arcade</span></div>
 </section>
 
 <!-- 05 TOOLKIT -->
-<section class="section section--ink band-left" id="toolkit" data-chapter="05" data-title="Toolkit" aria-labelledby="toolkit-title">
-  <div class="band" aria-hidden="true"><span class="band__word">Toolkit</span></div>
+<section class="section section--ink band-right" id="toolkit" data-chapter="05" data-title="Toolkit" aria-labelledby="toolkit-title">
   <div class="section__body">
     <div class="spread-head">
       <div>
@@ -541,6 +520,7 @@
       </div>
     </div>
   </div>
+  <div class="band" aria-hidden="true"><span class="band__word">Toolkit</span></div>
 </section>
 
 <!-- CLOSE -->
